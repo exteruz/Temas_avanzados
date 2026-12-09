@@ -17,10 +17,6 @@ El macro disponible en `RAM2P/macros/` corresponde a una SRAM síncrona de **1 K
 | **Dimensiones físicas (LEF)** | **$479.78\ \mu\text{m} \times 397.50\ \mu\text{m}$** |
 | **Área total del macro** | **$190,712.55\ \mu\text{m}^2$** |
 
-!!! warning "Presupuesto de Área en Tiny Tapeout (`4x2` Tiles)"
-    Un bloque estándar de **`4x2` tiles** en Tiny Tapeout tiene un área aproximada de **$144,288\ \mu\text{m}^2$** ($\approx 668\ \mu\text{m} \times 216\ \mu\text{m}$).
-    Dado que este macro de 1 KB mide **$397.50\ \mu\text{m}$ de alto**, **excede la altura máxima** de `4x2` tiles ($216\ \mu\text{m}$). Para su fabricación física en Tiny Tapeout se requerirá un bloque de mayor altura (por ejemplo **`4x4` tiles**) o un macro de menor profundidad.
-
 ---
 
 ## 2. Mapa de Memoria de la Pila
