@@ -342,12 +342,16 @@ module FemtoRV32(
 	       loadstore_addr[0] ? LOAD_halfword[15:8] : LOAD_halfword[7:0];
 
    // STORE
+   wire [31:0] mem_wdata_comb;
+   reg  [31:0] mem_wdata_reg;
+   reg  [31:0] loadstore_addr_reg;
 
-   assign mem_wdata[ 7: 0] = rs2[7:0];
-   assign mem_wdata[15: 8] = loadstore_addr[0] ? rs2[7:0]  : rs2[15: 8];
-   assign mem_wdata[23:16] = loadstore_addr[1] ? rs2[7:0]  : rs2[23:16];
-   assign mem_wdata[31:24] = loadstore_addr[0] ? rs2[7:0]  :
+   assign mem_wdata_comb[ 7: 0] = rs2[7:0];
+   assign mem_wdata_comb[15: 8] = loadstore_addr[0] ? rs2[7:0]  : rs2[15: 8];
+   assign mem_wdata_comb[23:16] = loadstore_addr[1] ? rs2[7:0]  : rs2[23:16];
+   assign mem_wdata_comb[31:24] = loadstore_addr[0] ? rs2[7:0]  :
 			     loadstore_addr[1] ? rs2[15:8] : rs2[31:24];
+   assign mem_wdata = (state == WAIT_ALU_OR_MEM) ? mem_wdata_reg : mem_wdata_comb;
 
    // The memory write mask:
    //    1111                     if writing a word
@@ -397,6 +401,8 @@ module FemtoRV32(
          rs1_zero  <= 1'b1;
          rs2_zero  <= 1'b1;
          mem_wmask <= 4'b0000;
+         mem_wdata_reg      <= 32'b0;
+         loadstore_addr_reg <= 32'b0;
          mstatus   <= 1'b0;              // interrupciones deshabilitadas
          mtvec     <= {ADDR_WIDTH{1'b0}};
          mepc      <= {ADDR_WIDTH{1'b0}};
@@ -420,7 +426,9 @@ module FemtoRV32(
             end
 
             EXECUTE: begin
-               mem_wmask <= {4{isStore}} & STORE_wmask;  // visible en WAIT_ALU_OR_MEM
+               mem_wmask          <= {4{isStore}} & STORE_wmask;  // visible en WAIT_ALU_OR_MEM
+               mem_wdata_reg      <= mem_wdata_comb;
+               loadstore_addr_reg <= loadstore_addr;
 
                if (interrupt) begin      // la instrucción actual termina y se
                   PC     <= mtvec;       // salta a la rutina de interrupción
@@ -486,7 +494,7 @@ module FemtoRV32(
                writeBack = ~(isBranch | isStore);
             end
             WAIT_ALU_OR_MEM: begin
-               mem_addr  = loadstore_addr;
+               mem_addr  = loadstore_addr_reg;
                mem_rstrb = 1'b0;
                aluWr     = 1'b0;
                writeBack = ~(isBranch | isStore);

@@ -137,6 +137,32 @@ module femto (
      .ledout(LEDS)
    ); 
 
+  // ============== OpenRAM 2-Port Stack SRAM (1KB: 256x32) =============
+  wire [31:0] sram_dout;
+  wire sram_cs  = (mem_address[31:16] == 16'h0041);
+  wire sram_csb = ~(sram_cs & (mem_rstrb | wr));
+  wire sram_web = ~(sram_cs & wr);
+
+  sky130_sram_1kbyte_1rw1r_32x256_8 u_stack_sram (
+`ifdef USE_POWER_PINS
+      .vccd1(1'b1),
+      .vssd1(1'b0),
+`endif
+      // Puerto 0 (RW): Bus principal de pila/datos del procesador
+      .clk0(clk),
+      .csb0(sram_csb),
+      .web0(sram_web),
+      .wmask0(mem_wmask),
+      .addr0(mem_address[9:2]),
+      .din0(mem_wdata),
+      .dout0(sram_dout),
+      // Puerto 1 (R): Puerto de lectura auxiliar (deshabilitado por defecto)
+      .clk1(clk),
+      .csb1(1'b1),
+      .addr1(8'd0),
+      .dout1()
+  );
+
   // ============== Chip_Select (Addres decoder) ======================== 
   // se hace con los 8 bits mas significativos de mem_addr
   // Se asigna el rango de la memoria de programa 0x00000000 - 0x003FFFFF
@@ -147,7 +173,7 @@ module femto (
       case (mem_address[31:16])	// direcciones - chip_select
         16'h0000: cs= 7'b0000001; 	//RAM
         16'h0040: cs= 7'b0100000; 	//uart
-//        16'h0041: cs= 7'b0010000;	//gpio
+        16'h0041: cs= 7'b0010000;	//OpenRAM Pila (1KB: 0x00410000 - 0x004103FF)
 //        16'h0042: cs= 7'b0001000;	//mult
 //        16'h0043: cs= 7'b0000100;	//div
 //        16'h0044: cs= 7'b0000010;	//bin_to_bcd
@@ -161,7 +187,7 @@ module femto (
       case (cs)
         7'b1000000: mem_rdata = dpram_dout;
         7'b0100000: mem_rdata = uart_dout;
-//        7'b0010000: mem_rdata = gpio_dout;
+        7'b0010000: mem_rdata = sram_dout;
 //        7'b0001000: mem_rdata = mult_dout;
 //        7'b0000100: mem_rdata = div_dout;
 //        7'b0000010: mem_rdata = bin2bcd_dout;
