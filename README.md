@@ -53,6 +53,8 @@ gtkwave tt_um_femto_cocotb.vcd &
 
 ## 5. Documentación Completa (`Docs/ram/`)
 
+> **Documentación web (MkDocs):** [https://exteruz.github.io/VLSI_documentacion/](https://exteruz.github.io/VLSI_documentacion/)
+
 * [Entorno y Simulación en TinyTapeout](Docs/ram/tinytapeout_env.md)
 * [Despliegue en GitHub & OpenLane](Docs/ram/tinytapeout_github.md)
 * [Creación de la memoria con OpenRAM](Docs/ram/ram_implementation.md)
