@@ -60,7 +60,7 @@ output_path = "macro_32x32_2rw"
 
 Los archivos resultantes se alojan en el directorio `src/macros/`:
 * `sky130_sram_32x32.gds`: Layout físico GDSII.
-![Descripción de la imagen](../../img/development/ram/ram.png/)
+![Descripción de la imagen](../img/development/ram/ram.png/)
 * `sky130_sram_32x32.lef`: Información abstracta de geometría y pines para Place & Route (PnR).
 * `sky130_sram_32x32.lib`: Modelo de tiempos y potencia Liberty (*timing corner* típico 1.8V, 25°C).
 * `sky130_sram_32x32.v` / `sky130_sram_32x32_2rw.v`: Modelo funcional de simulación Verilog con ambos puertos.

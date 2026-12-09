@@ -145,15 +145,15 @@ Para que tanto la simulación RTL estándar (`make sim` con Icarus Verilog + GTK
 
 - **Inclusión del modelo Verilog de la SRAM:** Se añadió la ruta al archivo fuente `sky130_sram_32x32.v` dentro de la variable de fuentes (`VERILOG_SOURCES`).
 
-![Descripción de la imagen](../../img/development/ram/Makefile1.png/)
+![Descripción de la imagen](../img/development/ram/Makefile1.png/)
 
 - **Definición de macros de simulación:** Se incorporaron las directivas necesarias (como `-Dfunctional` o `-DUSE_POWER_PINS` según la celda) para evitar errores de puertos de alimentación (`vccd1` / `vssd1`) durante la simulación lógica.
-![Descripción de la imagen](../../img/development/ram/Makefile2.png)
+![Descripción de la imagen](../img/development/ram/Makefile2.png)
 
 - **Unificación de dependencias:** Tanto el target `sim` como `cocotb` apuntan ahora a la misma lista de fuentes y rutas.
 
-![Descripción de la imagen](../../img/development/ram/Makefile4.png)
-![Descripción de la imagen](../../img/development/ram/Makefile3.png)
+![Descripción de la imagen](../img/development/ram/Makefile4.png)
+![Descripción de la imagen](../img/development/ram/Makefile3.png)
 
 ### 7.1 Integracion del cocotb
 Para integrar la verificación funcional mediante **Cocotb**, se añadieron en `tinytapeout/Makefile` las rutas de configuración del entorno (`COCOTB_MAKEFILES`), la lista unificada de fuentes con el *wrapper* y el modelo funcional de la memoria (`COCOTB_SOURCES`), y los objetivos de simulación (`cocotb` y `cocotb_openram`) configurados con **Icarus Verilog**:
