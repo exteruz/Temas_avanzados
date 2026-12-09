@@ -102,41 +102,53 @@ make cocotb_openram
 
 A continuación se documentan los errores encontrados durante la puesta en marcha y sus soluciones definitivas:
 
-??? bug "Error 1: `tt_um_femto_TB.v: No such file or directory` / `No top level modules, and no -s option`"
-    **Causa:**
-    Al clonar o copiar el repositorio en una nueva carpeta (`asic_ram/`), el archivo `tt_um_femto_TB.v` no se había incluido en la carpeta `tinytapeout/`. Sin este archivo, `iverilog` solo encontraba los módulos fuente del procesador y no sabía cuál era el módulo raíz del testbench.
+<details>
+<summary>Error 1: <code>tt_um_femto_TB.v: No such file or directory</code> / <code>No top level modules, and no -s option</code></summary>
 
-    **Solución:**
-    1. Se copió el archivo de prueba `tt_um_femto_TB.v` a `asic_ram/VLSI/tinytapeout/`.
-    2. En el `Makefile`, se especificó explícitamente el módulo raíz mediante `-s tt_um_femto_TB`:
-       ```makefile
-       sim: 
-       	rm -f a.out *.vcd
-       	iverilog -g2012 -DBENCH -DSIM -DPASSTHROUGH_PLL -DBOARD_FREQ=27 -DCPU_FREQ=27 -s tt_um_femto_TB tt_um_femto_TB.v ${OBJS} ${SIM_OBJS}
-       	vvp a.out
-       	gtkwave tt_um_femto_TB.vcd &
-       ```
+**Causa:**
+Al clonar o copiar el repositorio en una nueva carpeta (`asic_ram/`), el archivo `tt_um_femto_TB.v` no se había incluido en la carpeta `tinytapeout/`. Sin este archivo, `iverilog` solo encontraba los módulos fuente del procesador y no sabía cuál era el módulo raíz del testbench.
 
-??? bug "Error 2: `make[1]: *** No rule to make target 'sim', needed by 'all'. Stop.`"
-    **Causa:**
-    Conflicto de versiones al mezclar variables de entorno entre distintos entornos virtuales de Python (por ejemplo, Cocotb 1.9.2 vs Cocotb 2.0). Si en el `Makefile` se forzaba una ruta fija en `PATH`, el ejecutable `cocotb-config` llamado por los sub-makefiles no correspondía con los archivos de inclusión (`Makefile.sim` y `Makefile.inc`), provocando que la regla de compilación `sim:` no fuera definida.
+**Solución:**
+1. Se copió el archivo de prueba `tt_um_femto_TB.v` a `asic_ram/VLSI/tinytapeout/`.
+2. En el `Makefile`, se especificó explícitamente el módulo raíz mediante `-s tt_um_femto_TB`:
+   ```makefile
+   sim: 
+   	rm -f a.out *.vcd
+   	iverilog -g2012 -DBENCH -DSIM -DPASSTHROUGH_PLL -DBOARD_FREQ=27 -DCPU_FREQ=27 -s tt_um_femto_TB tt_um_femto_TB.v ${OBJS} ${SIM_OBJS}
+   	vvp a.out
+   	gtkwave tt_um_femto_TB.vcd &
+   ```
 
-    **Solución:**
-    Configurar en el `Makefile` la detección no invasiva mediante el operador `?=`:
-    ```makefile
-    COCOTB_MAKEFILES ?= $(shell cocotb-config --makefiles 2>/dev/null)
-    ```
-    De este modo, `make` utiliza de forma natural las rutas del entorno virtual activo del usuario (`which cocotb-config`) sin colisiones entre versiones.
+</details>
 
-??? bug "Error 3: `TypeError: Clock.__init__() got an unexpected keyword argument 'unit'`"
-    **Causa:**
-    En Cocotb versión 1.9.x, el argumento para especificar la unidad de tiempo en la clase `Clock` es `units="ps"`. En Cocotb versión 2.0+, dicho parámetro fue renombrado a `unit="ps"`. Al ejecutarse sobre Cocotb 1.9.2 con `unit="ps"`, el constructor lanzaba un `TypeError`.
+<details>
+<summary>Error 2: <code>make[1]: *** No rule to make target 'sim', needed by 'all'. Stop.</code></summary>
 
-    **Solución:**
-    Implementar compatibilidad cruzada en `test_tt_um_femto_openram.py`:
-    ```python
-    try:
-        clock = Clock(dut.clk, 37038, units="ps")  # Cocotb <= 1.9.2
-    except TypeError:
-        clock = Clock(dut.clk, 37038, unit="ps")   # Cocotb >= 2.0.0
-    ```
+**Causa:**
+Conflicto de versiones al mezclar variables de entorno entre distintos entornos virtuales de Python (por ejemplo, Cocotb 1.9.2 vs Cocotb 2.0). Si en el `Makefile` se forzaba una ruta fija en `PATH`, el ejecutable `cocotb-config` llamado por los sub-makefiles no correspondía con los archivos de inclusión (`Makefile.sim` y `Makefile.inc`), provocando que la regla de compilación `sim:` no fuera definida.
+
+**Solución:**
+Configurar en el `Makefile` la detección no invasiva mediante el operador `?=`:
+```makefile
+COCOTB_MAKEFILES ?= $(shell cocotb-config --makefiles 2>/dev/null)
+```
+De este modo, `make` utiliza de forma natural las rutas del entorno virtual activo del usuario (`which cocotb-config`) sin colisiones entre versiones.
+
+</details>
+
+<details>
+<summary>Error 3: <code>TypeError: Clock.__init__() got an unexpected keyword argument 'unit'</code></summary>
+
+**Causa:**
+En Cocotb versión 1.9.x, el argumento para especificar la unidad de tiempo en la clase `Clock` es `units="ps"`. En Cocotb versión 2.0+, dicho parámetro fue renombrado a `unit="ps"`. Al ejecutarse sobre Cocotb 1.9.2 con `unit="ps"`, el constructor lanzaba un `TypeError`.
+
+**Solución:**
+Implementar compatibilidad cruzada en `test_tt_um_femto_openram.py`:
+```python
+try:
+    clock = Clock(dut.clk, 37038, units="ps")  # Cocotb <= 1.9.2
+except TypeError:
+    clock = Clock(dut.clk, 37038, unit="ps")   # Cocotb >= 2.0.0
+```
+
+</details>

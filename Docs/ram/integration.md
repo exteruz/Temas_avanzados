@@ -70,10 +70,14 @@ La memoria se instancia como `regfile_sram` dentro del procesador:
    end
 ```
 
-??? note "Análisis de Señales de Control y Puertos"
-    * **`addr0[4:0]` y `addr1[4:0]`:** Seleccionan simultáneamente los 32 registros de propósito general (`x0`–`x31`) de la arquitectura RV32I.
-    * **`din0` (`{1'b0, rf_din0}`) y `din1` (`33'd0`):** El bus físico es de 33 bits por la columna de reserva de Sky130; el bit 32 se fija en `0` y `spare_wen0` / `spare_wen1` permanecen en `1'b0`.
-    * **`csb0`, `web0`, `csb1`, `web1`:** Activos en bajo (*active-low*). El Puerto 1 se fija en modo lectura (`web1 = 1'b1`), mientras que el Puerto 0 alterna entre lectura (`web0 = 1'b1`) y escritura (`web0 = 1'b0`).
+<details>
+<summary>Análisis de Señales de Control y Puertos</summary>
+
+* **`addr0[4:0]` y `addr1[4:0]`:** Seleccionan simultáneamente los 32 registros de propósito general (`x0`–`x31`) de la arquitectura RV32I.
+* **`din0` (`{1'b0, rf_din0}`) y `din1` (`33'd0`):** El bus físico es de 33 bits por la columna de reserva de Sky130; el bit 32 se fija en `0` y `spare_wen0` / `spare_wen1` permanecen en `1'b0`.
+* **`csb0`, `web0`, `csb1`, `web1`:** Activos en bajo (*active-low*). El Puerto 1 se fija en modo lectura (`web1 = 1'b1`), mientras que el Puerto 0 alterna entre lectura (`web0 = 1'b1`) y escritura (`web0 = 1'b0`).
+
+</details>
 
 ---
 
@@ -145,7 +149,7 @@ Para que tanto la simulación RTL estándar (`make sim` con Icarus Verilog + GTK
 
 - **Inclusión del modelo Verilog de la SRAM:** Se añadió la ruta al archivo fuente `sky130_sram_32x32.v` dentro de la variable de fuentes (`VERILOG_SOURCES`).
 
-![Descripción de la imagen](../img/development/ram/Makefile1.png/)
+![Configuración de VERILOG_SOURCES en Makefile](../img/development/ram/Makefile1.png)
 
 - **Definición de macros de simulación:** Se incorporaron las directivas necesarias (como `-Dfunctional` o `-DUSE_POWER_PINS` según la celda) para evitar errores de puertos de alimentación (`vccd1` / `vssd1`) durante la simulación lógica.
 ![Descripción de la imagen](../img/development/ram/Makefile2.png)
@@ -186,7 +190,5 @@ cocotb_openram:
 		SIM_BUILD=build/cocotb_openram
 ```
 
-??? example "Ver `tinytapeout/Makefile` completo (Clic para expandir)"
-    ```makefile linenums="1"
-    --8<-- "assets/tinytapeout/Makefile"
-    ```
+> [!TIP]
+> Puedes consultar el archivo completo en [`tinytapeout/Makefile`](../../tinytapeout/Makefile).

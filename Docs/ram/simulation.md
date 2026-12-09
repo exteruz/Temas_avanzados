@@ -55,8 +55,12 @@ PDK_ROOT=/home/nicolas/.volare make -B GATES=yes \
   VERILOG_SOURCES="/home/nicolas/.volare/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v /home/nicolas/.volare/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v /tmp/gds_art/src/macros/sky130_sram_32x32.v $PWD/gate_level_netlist.v $PWD/tt_um_femto_cocotb.v"
 ```
 
-??? note "Notas sobre los parámetros usados"
-    * `GATES=yes`: activa las macros `-DGL_TEST -DFUNCTIONAL -DUSE_POWER_PINS -DSIM -DUNIT_DELAY=#1`.
-    * `PDK_ROOT=/home/nicolas/.volare`: apunta al PDK `sky130A` donde residen `primitives.v` y `sky130_fd_sc_hd.v`.
-    * `TOPLEVEL=tt_um_femto_cocotb` y `COCOTB_TEST_MODULES=test_tt_um_femto`: reemplazan la plantilla por defecto (`tb.v` / `tt_um_example`).
-    * `sky130_sram_32x32.v`: provee el modelo conductual de la macro OpenRAM instanciada como caja negra en el netlist.
+<details>
+<summary>Notas sobre los parámetros usados</summary>
+
+* `GATES=yes`: activa las macros `-DGL_TEST -DFUNCTIONAL -DUSE_POWER_PINS -DSIM -DUNIT_DELAY=#1`.
+* `PDK_ROOT=/home/nicolas/.volare`: apunta al PDK `sky130A` donde residen `primitives.v` y `sky130_fd_sc_hd.v`.
+* `TOPLEVEL=tt_um_femto_cocotb` y `COCOTB_TEST_MODULES=test_tt_um_femto`: reemplazan la plantilla por defecto (`tb.v` / `tt_um_example`).
+* `sky130_sram_32x32.v`: provee el modelo conductual de la macro OpenRAM instanciada como caja negra en el netlist.
+
+</details>

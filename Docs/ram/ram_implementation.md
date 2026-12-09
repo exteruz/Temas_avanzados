@@ -52,24 +52,28 @@ output_name = "sky130_sram_32x32"
 output_path = "macro_32x32_2rw"
 ```
 
-??? note "Por qué se incluye `num_spare_cols = 1` y `num_rw_ports = 2`"
-    1. **Doble Puerto (`num_rw_ports = 2`):** Un procesador RISC-V necesita leer dos registros fuente (`rs1` y `rs2`) al mismo tiempo durante la decodificación/lectura de operandos. Al habilitar 2 puertos RW independientes, el **Puerto 0** lee `rs1` y escribe `rd`, mientras que el **Puerto 1** lee `rs2` en paralelo.
-    2. **Bus de 33 bits y Columna de Reserva (`num_spare_cols = 1`):** En SkyWater 130nm, la celda SRAM de 6 transistores (`sky130_fd_bd_sram__sram_sp_cell_opt1`) requiere restricciones de simetría física y paridad en los amplificadores de sentido (*sense amplifiers*). OpenRAM exige `num_spare_cols = 1`, generando buses de 33 bits (`din0[32:0]`, `dout0[32:0]`, `din1[32:0]`, `dout1[32:0]`) y señales `spare_wen0` / `spare_wen1`. En el hardware, los 32 bits útiles se conectan al procesador y el bit 32 se fija a `0` con `spare_wen0 = 1'b0` y `spare_wen1 = 1'b0`.
+<details>
+<summary>Por qué se incluye <code>num_spare_cols = 1</code> y <code>num_rw_ports = 2</code></summary>
+
+1. **Doble Puerto (`num_rw_ports = 2`):** Un procesador RISC-V necesita leer dos registros fuente (`rs1` y `rs2`) al mismo tiempo durante la decodificación/lectura de operandos. Al habilitar 2 puertos RW independientes, el **Puerto 0** lee `rs1` y escribe `rd`, mientras que el **Puerto 1** lee `rs2` en paralelo.
+2. **Bus de 33 bits y Columna de Reserva (`num_spare_cols = 1`):** En SkyWater 130nm, la celda SRAM de 6 transistores (`sky130_fd_bd_sram__sram_sp_cell_opt1`) requiere restricciones de simetría física y paridad en los amplificadores de sentido (*sense amplifiers*). OpenRAM exige `num_spare_cols = 1`, generando buses de 33 bits (`din0[32:0]`, `dout0[32:0]`, `din1[32:0]`, `dout1[32:0]`) y señales `spare_wen0` / `spare_wen1`. En el hardware, los 32 bits útiles se conectan al procesador y el bit 32 se fija a `0` con `spare_wen0 = 1'b0` y `spare_wen1 = 1'b0`.
+
+</details>
 
 ### 2.2 Archivos del Macro Producidos
 
 Los archivos resultantes se alojan en el directorio `src/macros/`:
 * `sky130_sram_32x32.gds`: Layout físico GDSII.
-![Descripción de la imagen](../img/development/ram/ram.png/)
+
+![Layout físico OpenRAM](../img/development/ram/ram.png)
 * `sky130_sram_32x32.lef`: Información abstracta de geometría y pines para Place & Route (PnR).
 * `sky130_sram_32x32.lib`: Modelo de tiempos y potencia Liberty (*timing corner* típico 1.8V, 25°C).
 * `sky130_sram_32x32.v` / `sky130_sram_32x32_2rw.v`: Modelo funcional de simulación Verilog con ambos puertos.
 
 ---
 
-??? info "Datasheet OpenRAM: sky130_sram_32x32 (Clic para expandir)"
-    <iframe src="../../../assets/openram/sky130_sram_32x32.html" width="100%" height="700px" style="border: none;"></iframe>
-* [Descargar archivo LEF (sky130_sram_32x32.lef)](../../assets/openram/sky130_sram_32x32.lef)
+> [!NOTE]
+> **Datasheet OpenRAM (`sky130_sram_32x32`)**: Los archivos generados del macro (GDS, LEF, LIB y Verilog) se encuentran en el directorio [`macros/`](../../macros/).
 
 
 

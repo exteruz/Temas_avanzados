@@ -66,11 +66,23 @@ Dentro de la ejecución del *workflow* en **Actions**, al final de la página en
 
 ## 5. Solución de Problemas Frecuentes en el Flujo
 
-??? warning "Error en OpenLane: Macro fuera de los límites o solapamiento"
-    Si OpenLane falla indicando que el macro excede el área de `4x2` tiles o choca con los pines de I/O, ajusta las coordenadas `"location": [X, Y]` en `src/config.json` dentro de la sección `MACROS`.
+<details>
+<summary>Error en OpenLane: Macro fuera de los límites o solapamiento</summary>
 
-??? warning "Error en LVS o DRC con el macro OpenRAM"
-    Asegúrate de que `PDN_MACRO_CONNECTIONS` en `src/config.json` conecte correctamente los rieles de alimentación (`vccd1` y `vssd1`) y que `sky130_sram_32x32_bb.v` esté incluido en `source_files` dentro de `info.yaml`.
+Si OpenLane falla indicando que el macro excede el área de `4x2` tiles o choca con los pines de I/O, ajusta las coordenadas `"location": [X, Y]` en `src/config.json` dentro de la sección `MACROS`.
 
-??? warning "Fallo en las pruebas `test` (Gate-Level Simulation)"
-    Verifica que el *testbench* en `test/` no dependa de jerarquías internas que desaparecen tras la síntesis, o utiliza condicionales `` `ifdef GL_TEST `` cuando sea necesario.
+</details>
+
+<details>
+<summary>Error en LVS o DRC con el macro OpenRAM</summary>
+
+Asegúrate de que `PDN_MACRO_CONNECTIONS` en `src/config.json` conecte correctamente los rieles de alimentación (`vccd1` y `vssd1`) y que `sky130_sram_32x32_bb.v` esté incluido en `source_files` dentro de `info.yaml`.
+
+</details>
+
+<details>
+<summary>Fallo en las pruebas <code>test</code> (Gate-Level Simulation)</summary>
+
+Verifica que el *testbench* en `test/` no dependa de jerarquías internas que desaparecen tras la síntesis, o utiliza condicionales `` `ifdef GL_TEST `` cuando sea necesario.
+
+</details>
