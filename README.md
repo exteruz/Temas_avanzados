@@ -17,6 +17,8 @@ Este repositorio contiene el diseño, integración y verificación de una memori
 
 Los archivos generados (`.gds`, `.lef`, `.lib`, `.v`) se encuentran en [`macros/`](macros/).
 
+![Layout OpenRAM](Docs/img/development/ram/ram.png)
+
 ---
 
 ## 2. Integración en el SoC y Pila (`femto_UN/src/femto.v`)
@@ -41,7 +43,15 @@ gtkwave tt_um_femto_cocotb.vcd &
 
 ---
 
-## 4. Documentación Completa (`Docs/ram/`)
+## 4. Resultados Físicos (OpenLane 2D / 3D)
+
+![Vista 2D del layout](Docs/img/openlane/Vista2d.png)
+
+![Vista 3D del chip](Docs/img/openlane/vista3d.png)
+
+---
+
+## 5. Documentación Completa (`Docs/ram/`)
 
 * [Creación de la memoria con OpenRAM](Docs/ram/ram_implementation.md)
 * [Integración con el ASIC](Docs/ram/integration.md)
